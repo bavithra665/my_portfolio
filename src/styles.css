@@ -1,0 +1,413 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #eaf6ff;
+  color: #0f172a;
+  --primary: #0f4c81;
+  --primary-light: #1d70b8;
+  --surface: #ffffff;
+  --surface-soft: #f7fbff;
+  --border: rgba(15, 76, 129, 0.16);
+  --shadow: 0 24px 50px rgba(15, 76, 129, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #d9f1ff 0%, #eaf6ff 40%, #f8fbff 100%);
+}
+
+body, button, input, textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(15, 76, 129, 0.08);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  color: #1f2937;
+  transition: background 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(15, 76, 129, 0.12);
+  color: var(--primary);
+}
+
+.page-content {
+  flex: 1;
+  padding: 3rem 2rem 2rem;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.site-footer {
+  padding: 1.25rem 2rem;
+  text-align: center;
+  color: #475569;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.hero-section,
+.section-panel {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 30px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.hero-section {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-copy {
+  max-width: 660px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--primary);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(3rem, 4vw, 4.75rem);
+  line-height: 0.95;
+}
+
+.hero-subtitle {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.15rem;
+  color: #334155;
+}
+
+.hero-description {
+  line-height: 1.75;
+  color: #4b5563;
+  max-width: 42rem;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.button-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #0f4c81, #1d70b8);
+  box-shadow: 0 18px 30px rgba(15, 76, 129, 0.18);
+}
+
+.button-secondary {
+  color: var(--primary);
+  background: rgba(15, 76, 129, 0.08);
+}
+
+.hero-media {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-frame {
+  width: min(100%, 360px);
+  padding: 1rem;
+  border-radius: 36px;
+  background: linear-gradient(180deg, #ebf6ff 0%, #ffffff 100%);
+  box-shadow: 0 22px 50px rgba(15, 76, 129, 0.12);
+}
+
+.profile-photo {
+  width: 100%;
+  display: block;
+  border-radius: 28px;
+  object-fit: cover;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-label {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(15, 76, 129, 0.12);
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.section-panel h2 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.about-content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  padding: 1.35rem;
+  background: var(--surface-soft);
+  border: 1px solid rgba(15, 76, 129, 0.08);
+  border-radius: 24px;
+}
+
+.skill-card h3 {
+  margin: 0 0 0.75rem;
+  color: #0f4c81;
+}
+
+.project-card,
+.internship-card {
+  background: var(--surface-soft);
+  border: 1px solid rgba(15, 76, 129, 0.08);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 16px 38px rgba(15, 76, 129, 0.08);
+}
+
+.projects-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 1fr 2.1fr;
+  align-items: stretch;
+}
+
+.project-card-image,
+.internship-card-image {
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(180deg, #0f4c81 0%, #1d70b8 100%);
+}
+
+.project-card-body,
+.project-detail-content,
+.internship-card > div {
+  padding: 1.75rem;
+}
+
+.project-card-meta,
+.project-meta,
+.internship-company {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+  color: #0f4c81;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.project-detail-panel {
+  padding: 2rem;
+}
+
+.project-detail-content {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.project-summary ul,
+.internship-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.project-summary li,
+.internship-highlights li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.85rem;
+  color: #334155;
+}
+
+.project-summary li:before,
+.internship-highlights li:before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.internship-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.internship-detail-card {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: stretch;
+}
+
+.internship-card-image {
+  width: 100%;
+  object-fit: cover;
+  min-height: 420px;
+}
+
+.internship-card-content {
+  padding: 1.75rem;
+}
+
+.project-stack {
+  margin: 0 0 1rem;
+  color: #334155;
+}
+
+.internship-highlights {
+  margin: 1rem 0 1.5rem;
+}
+
+@media (max-width: 960px) {
+  .internship-detail-card {
+    grid-template-columns: 1fr;
+  }
+  .hero-section {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-content {
+    padding: 1.5rem;
+  }
+  .site-header {
+    padding: 1rem 1.25rem;
+  }
+  .hero-copy h1 {
+    font-size: 3rem;
+  }
+}
